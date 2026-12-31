@@ -1,3 +1,11 @@
 # NYDUX redirects
-# No SPA catch-all — real folders exist for all routes
-/diagnostic    /dc-readiness    301
+/diagnostic /diagnostic/ 301
+/ai-factory /ai-factory/ 301
+/dc-readiness /dc-readiness/ 301
+/gulf /gulf/ 301
+/hire /hire/ 301
+/learn /learn/ 301
+/cohort /cohort.html 200
+/gcp-benchmark-mtu-cliff /learn/gcp-benchmark-mtu-cliff/ 301
+/mfu-case-study /learn/mfu-case-study/ 301
+/allreduce /learn/allreduce/ 301

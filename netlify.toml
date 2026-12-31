@@ -1,75 +1,16 @@
-@"
-[[redirects]]
-  from = "/gulf"
-  to = "/gulf/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/diagnostic"
-  to = "/diagnostic/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/dc-readiness"
-  to = "/dc-readiness/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/dc-readiness/"
-  to = "/dc-readiness/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/ai-factory"
-  to = "/ai-factory/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/cohort"
-  to = "/cohort.html"
-  status = 200
-
-[[redirects]]
-  from = "/hire"
-  to = "/hire/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/learn/gcp-benchmark-mtu-cliff"
-  to = "/learn/gcp-benchmark-mtu-cliff/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/learn/mfu-case-study"
-  to = "/learn/mfu-case-study/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/learn/allreduce"
-  to = "/learn/allreduce/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/gcp-benchmark-mtu-cliff"
-  to = "/learn/gcp-benchmark-mtu-cliff/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/mfu-case-study"
-  to = "/learn/mfu-case-study/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/allreduce"
-  to = "/learn/allreduce/index.html"
-  status = 200
+# NYDUX — Netlify configuration
+[build]
+  publish = "."
 
 [[headers]]
   for = "/*"
   [headers.values]
     X-Frame-Options = "DENY"
-    X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Cache-Control = "public, max-age=3600"
-"@ | Set-Content netlify.toml -Encoding UTF8
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"

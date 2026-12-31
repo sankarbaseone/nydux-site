@@ -7,41 +7,34 @@
 <!-- SEO: Canonical + Robots -->
 <link rel="alternate" hreflang="en" href="https://learn.nydux.ai/allreduce">
 <link rel="alternate" hreflang="x-default" href="https://learn.nydux.ai/allreduce">
-<link rel="canonical" href="https://learn.nydux.ai/allreduce">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
 <!-- Primary Meta -->
-<meta name="description" content="Deep dive into AllReduce collective communication bottlenecks. How 4.2ms→0.8ms latency improvement recovered $300K+ annually on a 16-node cluster. Real benchmark data.">
+<meta name="description" content="How AllReduce collective communication bottlenecks waste GPU step time, and how to diagnose them. NYDUX Intelligence Hub.">
 <meta name="keywords" content="AllReduce optimization, NCCL collective communication, distributed training bottleneck, AllReduce latency, ring AllReduce, GPU cluster step time, NYDUX">
 <meta name="author" content="Sankar Panneer Selvam — NYDUX">
-<meta name="geo.region" content="IN-TN">
-<meta name="geo.placename" content="Chennai, Tamil Nadu, India">
 
 
 <!-- Open Graph -->
-<meta property="og:type" content="article">
-<meta property="og:title" content="Why Your AllReduce Is Costing You 55% Step Time — NYDUX Intelligence">
-<meta property="og:description" content="Deep dive into AllReduce collective communication bottlenecks. How 4.2ms→0.8ms latency improvement recovered $300K+ annually on a 16-node cluster. Real benchmark data.">
-<meta property="og:url" content="https://learn.nydux.ai/allreduce">
-<meta property="og:site_name" content="NYDUX — AI Infra Intelligence">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ar_SA">
-<meta property="og:locale:alternate" content="ar_AE">
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@nydux_ai">
-<meta name="twitter:creator" content="@nydux_ai">
-<meta name="twitter:title" content="Why Your AllReduce Is Costing You 55% Step Time — NYDUX Intelligence">
-<meta name="twitter:description" content="Deep dive into AllReduce collective communication bottlenecks. How 4.2ms→0.8ms latency improvement recovered $300K+ annually on a 16-node cluster. Real benchmark data.">
 
 <!-- Breadcrumb Schema -->
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nydux.ai"},{"@type":"ListItem","position":2,"name":"Intelligence Hub","item":"https://learn.nydux.ai"},{"@type":"ListItem","position":3,"name":"AllReduce Deep Dive","item":"https://learn.nydux.ai/allreduce"}]}
-</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Why Your AllReduce Is Costing You 8% Step Time — NYDUX Intelligence</title>
+<title>AllReduce Bottlenecks Explained | NYDUX Intelligence</title>
+  <link rel="canonical" href="https://nydux.ai/learn/allreduce/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NYDUX">
+  <meta property="og:title" content="AllReduce Bottlenecks Explained | NYDUX Intelligence">
+  <meta property="og:description" content="How AllReduce collective communication bottlenecks waste GPU step time, and how to diagnose them. NYDUX Intelligence Hub.">
+  <meta property="og:url" content="https://nydux.ai/learn/allreduce/">
+  <meta property="og:image" content="https://nydux.ai/og-image.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AllReduce Bottlenecks Explained | NYDUX Intelligence">
+  <meta name="twitter:description" content="How AllReduce collective communication bottlenecks waste GPU step time, and how to diagnose them. NYDUX Intelligence Hub.">
+  <meta name="twitter:image" content="https://nydux.ai/og-image.svg">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -169,72 +162,8 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;justify
     });
     setTimeout(function(){gtag('event','engaged_60s',{event_category:'engagement',event_label:'allreduce'});},60000);
   </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Why is AllReduce slow in distributed training?","acceptedAnswer":{"@type":"Answer","text":"AllReduce slowness is caused by three factors: NCCL ring topology mismatch with physical cluster topology, MTU boundary fragmentation causing 7x latency spikes, and suboptimal buffer sizes. These can be fixed without new hardware."}},
-{"@type":"Question","name":"What percentage of training step time is AllReduce?","acceptedAnswer":{"@type":"Answer","text":"On poorly configured clusters, AllReduce consumes 55% of total training step time. After NCCL tuning and topology alignment, this drops to under 20%, recovering significant compute throughput."}},
-{"@type":"Question","name":"How do you reduce AllReduce latency?","acceptedAnswer":{"@type":"Answer","text":"Key interventions: set NCCL_SOCKET_IFNAME to the correct interface, align NCCL ring to physical rack topology, fix MTU settings to avoid 64KB boundary fragmentation, and tune NCCL_BUFFSIZE. NYDUX reduced AllReduce from 4.2ms to 0.8ms on a 16-node cluster."}}
-]}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "NYDUX",
-  "alternateName": "NYDUX Pvt Ltd",
-  "legalName": "NYDUX Private Limited",
-  "description": "AI Infrastructure Intelligence company. GPU cluster diagnostics, AI data center consulting, ML systems optimization. Founded by Sankar Panneer Selvam.",
-  "url": "https://nydux.ai",
-  "logo": "https://nydux.ai/nydux-logo.svg",
-  "foundingDate": "2026",
-  "foundingLocation": "Chennai, Tamil Nadu, India",
-  "areaServed": ["IN", "SA", "AE", "QA", "US", "GB"],
-  "knowsAbout": ["GPU cluster optimization", "NCCL tuning", "AI data center consulting", "MFU optimization", "distributed training", "AI infrastructure"],
-  "sameAs": [
-    "https://www.linkedin.com/company/nydux",
-    "https://github.com/sankarbaseone",
-    "https://x.com/nydux_ai"
-  ],
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "email": "sankar@nydux.ai",
-    "contactType": "customer service",
-    "availableLanguage": ["English", "Arabic"]
-  },
-  "founder": {
-    "@type": "Person",
-    "name": "Sankar Panneer Selvam",
-    "jobTitle": "Founder & AI Infrastructure Engineer",
-    "url": "https://hire.nydux.ai",
-    "sameAs": "https://www.linkedin.com/in/sankar-panneer-selvam-54820565",
-    "knowsAbout": ["GPU clusters", "NCCL", "distributed training", "AI infrastructure", "MFU optimization"],
-    "alumniOf": [
-      {"@type": "Organization", "name": "IIT Madras"},
-      {"@type": "Organization", "name": "Capgemini"},
-      {"@type": "Organization", "name": "Ericsson"},
-      {"@type": "Organization", "name": "Ford Motor Company"}
-    ]
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "NYDUX — AI Infra Intelligence",
-  "url": "https://nydux.ai",
-  "description": "GPU cluster diagnostics and AI data center consulting. Most AI teams lose $300K–$600K/year in GPU compute. NYDUX fixes this.",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://nydux.ai/diagnostic?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "NYDUX",
-    "url": "https://nydux.ai"
-  }
-}
+<script type="application/ld+json" data-nydux-seo>
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://nydux.ai/#organization", "name": "NYDUX", "url": "https://nydux.ai/", "logo": "https://nydux.ai/nydux-logo.svg", "email": "sankar@nydux.ai", "description": "Private AI clusters for hospitals, pharmacies and law firms, and GPU cluster diagnostics and optimisation.", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}, "founder": {"@type": "Person", "name": "Sankar Panneer Selvam", "jobTitle": "Founder, NYDUX", "sameAs": ["https://www.linkedin.com/in/sankar-panneer-selvam/"]}, "sameAs": ["https://www.linkedin.com/company/nydux", "https://github.com/sankarbaseone"]}, {"@type": "WebSite", "@id": "https://nydux.ai/#website", "name": "NYDUX", "url": "https://nydux.ai/", "publisher": {"@id": "https://nydux.ai/#organization"}}, {"@type": "WebPage", "url": "https://nydux.ai/learn/allreduce/", "name": "AllReduce Bottlenecks Explained | NYDUX Intelligence", "description": "How AllReduce collective communication bottlenecks waste GPU step time, and how to diagnose them. NYDUX Intelligence Hub.", "isPartOf": {"@id": "https://nydux.ai/#website"}, "about": {"@id": "https://nydux.ai/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nydux.ai/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://nydux.ai/learn/"}, {"@type": "ListItem", "position": 3, "name": "Allreduce", "item": "https://nydux.ai/learn/allreduce/"}]}]}
 </script>
 </head>
 <body>
@@ -345,7 +274,7 @@ lsmod | grep nvidia_peermem
         <p>Modern InfiniBand switches support SHARP (Scalable Hierarchical Aggregation and Reduction Protocol) — in-network computing that offloads AllReduce computation to the switch fabric itself. On a 16-node cluster, SHARP can reduce AllReduce latency by 30–50% by performing gradient aggregation in the network rather than at the endpoints.</p>
         <p>Most teams do not enable it. The switch supports it. The HCA supports it. NCCL supports it. Nobody turned it on.</p>
 
-        <p style="border-left:2px solid var(--green);padding-left:16px;margin:32px 0;color:var(--text-muted);line-height:1.9">If this looks like your cluster, you don't need more GPUs. You need to see what your system is actually doing — and that starts with a single nccl-tests run. <a href="https://cal.com/sankarsathish/20-min-ai-infrastructure-intro" target="_blank" style="color:var(--green);border-bottom:1px solid rgba(0,255,65,0.3)">Let's look at it together →</a></p>
+        <p style="border-left:2px solid var(--green);padding-left:16px;margin:32px 0;color:var(--text-muted);line-height:1.9">If this looks like your cluster, you don't need more GPUs. You need to see what your system is actually doing — and that starts with a single nccl-tests run. <a href="https://cal.com/sankarsathish/20-min-ai-infrastructure-intro" target="_blank" style="color:var(--green);border-bottom:1px solid rgba(0,255,65,0.3)" data-cta="book-call" data-conversion="diagnostic">Let's look at it together →</a></p>
 
         <div class="code-block">
           <div class="code-label">Enable SHARP for AllReduce</div>
@@ -416,9 +345,9 @@ mpirun -np 128 --hostfile hostfile \
           <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#ff4444;margin-bottom:12px;">// If your cluster behaves like this</div>
           <h3 style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#ffffff;margin-bottom:12px;">If your AllReduce behaves like this, you are already losing money.</h3>
           <p>Every training step on a misconfigured AllReduce is burning compute. Ring algorithm on fat-tree, buffer misalignment, SHARP disabled — these are configuration issues. They have known fixes. Most teams never look.</p>
-          <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">⚡ Only 2 diagnostic slots available this month.</p>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">⚡ Only 2 diagnostic slots available in January.</p>
           <div class="cta-row">
-            <a href="https://nydux.ai/diagnostic" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:#00FF41;color:#030a03;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;text-decoration:none;border:2px solid #00FF41;" onclick="diagnostic_click('allreduce_article_cta')">→ Check Your Cluster (20-min diagnostic call)</a>
+            <a href="https://nydux.ai/diagnostic" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:#00FF41;color:#030a03;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;text-decoration:none;border:2px solid #00FF41;" onclick="diagnostic_click('allreduce_article_cta')">→ Check Your Cluster (20-min call)</a>
           </div>
           <p style="font-size:11px;color:#4a6b4a;margin-top:14px;">Fixed: <span style="color:#00FF41;">$5,000</span> · First insight in 48h · Full report in 5 days · No commitment on first call</p>
         </div>
@@ -433,8 +362,8 @@ mpirun -np 128 --hostfile hostfile \
         <div class="sc-eyebrow">// GPU Cluster Diagnostic</div>
         <h3>Is your AllReduce above 2ms?</h3>
         <p>You're already losing money on every training step. Fixed price $5,000. First bottleneck identified in 48h. Full report in 5 days. No commitment on first call.</p>
-        <p style="font-size:11px;color:#4a6b4a;margin-bottom:12px;">⚡ 2 slots left this month.</p>
-        <a href="https://nydux.ai/diagnostic" onclick="diagnostic_click('allreduce_sidebar')">→ Check Your Cluster</a>
+        <p style="font-size:11px;color:#4a6b4a;margin-bottom:12px;">⚡ 2 slots left in January.</p>
+        <a href="https://nydux.ai/diagnostic" onclick="diagnostic_click('allreduce_sidebar')">→ Check Your Cluster (20-min call)</a>
       </div>
 
       <div class="sidebar-topics">
@@ -476,7 +405,7 @@ mpirun -np 128 --hostfile hostfile \
     <div>
       <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#00FF41;margin-bottom:16px;">Connect</div>
       <ul style="list-style:none;">
-        <li style="margin-bottom:10px;"><a href="https://www.linkedin.com/in/sankar-panneer-selvam-54820565" target="_blank" rel="noopener" style="color:#4a6b4a;text-decoration:none;font-size:13px;">LinkedIn</a></li>
+        <li style="margin-bottom:10px;"><a href="https://www.linkedin.com/in/sankar-panneer-selvam/" target="_blank" rel="noopener" style="color:#4a6b4a;text-decoration:none;font-size:13px;">LinkedIn</a></li>
         <li style="margin-bottom:10px;"><a href="https://github.com/sankarbaseone" target="_blank" rel="noopener" style="color:#4a6b4a;text-decoration:none;font-size:13px;">GitHub</a></li>
         <li style="margin-bottom:10px;"><a href="https://x.com/nydux_ai" target="_blank" rel="noopener" style="color:#4a6b4a;text-decoration:none;font-size:13px;">X / Twitter</a></li>
         <li style="margin-bottom:10px;"><a href="mailto:sankar@nydux.ai" style="color:#4a6b4a;text-decoration:none;font-size:13px;">sankar@nydux.ai</a></li>

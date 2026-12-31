@@ -1,11 +1,15 @@
 User-agent: *
 Allow: /
+Disallow: /files/
 
-# Priority crawl paths
-Allow: /diagnostic
-Allow: /gulf
-Allow: /dc-readiness
+# AI search crawlers welcome
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
 
-# Sitemaps
 Sitemap: https://nydux.ai/sitemap.xml
-Sitemap: https://learn.nydux.ai/sitemap.xml

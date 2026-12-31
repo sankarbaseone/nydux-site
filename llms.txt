@@ -1,0 +1,21 @@
+# NYDUX
+
+> NYDUX is a Dubai-based AI infrastructure company founded by Sankar Panneer Selvam. It provides (1) private AI clusters for hospitals, pharmacies and law firms, installed and operated inside the client's own building on a fixed 3-year lease, and (2) GPU cluster diagnostics and optimisation for teams running 8-1,024+ GPUs.
+
+## Services
+- [Private AI Clusters](https://nydux.ai/ai-factory/): Installed and operated inside your premises. One monthly payment covers hardware, installation, operation and support. Patient and client data never leaves the building.
+- [GPU Cluster Diagnostic](https://nydux.ai/diagnostic/): $5,000 fixed price, 5-day delivery, first insight within 48 hours, no production access required. MFU baseline, step-time breakdown, NCCL configuration audit, scaling-efficiency diagnosis, ranked root-cause report with dollar value per fix, 60-minute walkthrough. 2 slots available in January 2027.
+- [AI Data Center Readiness](https://nydux.ai/dc-readiness/): Architecture and readiness assessment for AI infrastructure builds.
+- [Gulf](https://nydux.ai/gulf/): Private AI infrastructure for Gulf organisations.
+
+## Evidence
+- [MFU Case Study](https://nydux.ai/learn/mfu-case-study/): 128-GPU A100 cluster taken from 7% to 40% MFU. Worked example: at $25K/month compute spend, recoverable value is $159K/year.
+- [Intelligence Hub](https://nydux.ai/learn/): Technical articles on MFU, NCCL, AllReduce and MTU effects.
+
+## Founder
+Sankar Panneer Selvam, Founder, NYDUX, Dubai, UAE. 14+ years distributed systems, 7+ years GPU clusters. NVIDIA DLI certified in accelerated computing. Advanced Executive Programme in AI & Data Science, IIT Madras.
+
+## Contact
+- Email: sankar@nydux.ai
+- Book a 20-minute call: https://cal.com/sankarsathish/20-min-ai-infrastructure-intro
+- LinkedIn: https://www.linkedin.com/in/sankar-panneer-selvam/

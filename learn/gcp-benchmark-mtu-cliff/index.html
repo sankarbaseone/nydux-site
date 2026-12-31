@@ -7,38 +7,19 @@
 <!-- SEO: Canonical + Robots -->
 <link rel="alternate" hreflang="en" href="https://learn.nydux.ai/gcp-benchmark-mtu-cliff">
 <link rel="alternate" hreflang="x-default" href="https://learn.nydux.ai/gcp-benchmark-mtu-cliff">
-<link rel="canonical" href="https://learn.nydux.ai/gcp-benchmark-mtu-cliff">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
 <!-- Primary Meta -->
-<meta name="description" content="Real GCP OSU benchmark data showing 21μs→158μs latency jump at 64KB MTU boundary. How this single misconfiguration costs GPU clusters $180K+ annually in wasted compute.">
+<meta name="description" content="GCP benchmark data showing the latency jump at the MTU boundary, and what NCCL buffer misalignment costs a GPU cluster.">
 <meta name="keywords" content="GCP GPU benchmark, MTU cliff, NCCL latency, AllReduce optimization, GPU cluster networking, MTU boundary fragmentation, OSU benchmark, Google Cloud GPU, NYDUX">
 <meta name="author" content="Sankar Panneer Selvam — NYDUX">
-<meta name="geo.region" content="IN-TN">
-<meta name="geo.placename" content="Chennai, Tamil Nadu, India">
 
 
 <!-- Open Graph -->
-<meta property="og:type" content="article">
-<meta property="og:title" content="GCP Multi-Node Benchmark: The MTU Cliff Costing GPU Clusters $180K/Year | NYDUX">
-<meta property="og:description" content="Real GCP OSU benchmark data showing 21μs→158μs latency jump at 64KB MTU boundary. How this single misconfiguration costs GPU clusters $180K+ annually in wasted compute.">
-<meta property="og:url" content="https://learn.nydux.ai/gcp-benchmark-mtu-cliff">
-<meta property="og:site_name" content="NYDUX — AI Infra Intelligence">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ar_SA">
-<meta property="og:locale:alternate" content="ar_AE">
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@nydux_ai">
-<meta name="twitter:creator" content="@nydux_ai">
-<meta name="twitter:title" content="GCP Multi-Node Benchmark: The MTU Cliff Costing GPU Clusters $180K/Year | NYDUX">
-<meta name="twitter:description" content="Real GCP OSU benchmark data showing 21μs→158μs latency jump at 64KB MTU boundary. How this single misconfiguration costs GPU clusters $180K+ annually in wasted compute.">
 
 <!-- Breadcrumb Schema -->
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nydux.ai"},{"@type":"ListItem","position":2,"name":"Intelligence Hub","item":"https://learn.nydux.ai"},{"@type":"ListItem","position":3,"name":"GCP Benchmark","item":"https://learn.nydux.ai/gcp-benchmark-mtu-cliff"}]}
-</script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -46,7 +27,19 @@
   <!-- ═══════════════════════════════════
        PRIMARY SEO
   ═══════════════════════════════════ -->
-  <title>GCP Multi-Node Benchmark: The MTU Cliff Costing GPU Clusters $180K/Year | NYDUX</title>
+  <title>The MTU Cliff in GPU Clusters — Benchmark | NYDUX</title>
+  <link rel="canonical" href="https://nydux.ai/learn/gcp-benchmark-mtu-cliff/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NYDUX">
+  <meta property="og:title" content="The MTU Cliff in GPU Clusters — Benchmark | NYDUX">
+  <meta property="og:description" content="GCP benchmark data showing the latency jump at the MTU boundary, and what NCCL buffer misalignment costs a GPU cluster.">
+  <meta property="og:url" content="https://nydux.ai/learn/gcp-benchmark-mtu-cliff/">
+  <meta property="og:image" content="https://nydux.ai/og-image.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The MTU Cliff in GPU Clusters — Benchmark | NYDUX">
+  <meta name="twitter:description" content="GCP benchmark data showing the latency jump at the MTU boundary, and what NCCL buffer misalignment costs a GPU cluster.">
+  <meta name="twitter:image" content="https://nydux.ai/og-image.svg">
           <meta name="revisit-after" content="7 days">
   <meta name="language" content="English">
   
@@ -55,7 +48,7 @@
   ═══════════════════════════════════ -->
                       <meta property="article:published_time" content="2026-04-21T20:00:00+05:30">
   <meta property="article:modified_time" content="2026-04-22T10:00:00+05:30">
-  <meta property="article:author" content="https://www.linkedin.com/in/sankar-panneer-selvam-54820565">
+  <meta property="article:author" content="https://www.linkedin.com/in/sankar-panneer-selvam/">
   <meta property="article:section" content="AI Infrastructure">
   <meta property="article:tag" content="NCCL">
   <meta property="article:tag" content="GPU Cluster">
@@ -329,68 +322,8 @@
       .diagnostic-cta{padding:28px 20px;}
     }
   </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "NYDUX",
-  "alternateName": "NYDUX Pvt Ltd",
-  "legalName": "NYDUX Private Limited",
-  "description": "AI Infrastructure Intelligence company. GPU cluster diagnostics, AI data center consulting, ML systems optimization. Founded by Sankar Panneer Selvam.",
-  "url": "https://nydux.ai",
-  "logo": "https://nydux.ai/nydux-logo.svg",
-  "foundingDate": "2026",
-  "foundingLocation": "Chennai, Tamil Nadu, India",
-  "areaServed": ["IN", "SA", "AE", "QA", "US", "GB"],
-  "knowsAbout": ["GPU cluster optimization", "NCCL tuning", "AI data center consulting", "MFU optimization", "distributed training", "AI infrastructure"],
-  "sameAs": [
-    "https://www.linkedin.com/company/nydux",
-    "https://github.com/sankarbaseone",
-    "https://x.com/nydux_ai"
-  ],
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "email": "sankar@nydux.ai",
-    "contactType": "customer service",
-    "availableLanguage": ["English", "Arabic"]
-  },
-  "founder": {
-    "@type": "Person",
-    "name": "Sankar Panneer Selvam",
-    "jobTitle": "Founder & AI Infrastructure Engineer",
-    "url": "https://hire.nydux.ai",
-    "sameAs": "https://www.linkedin.com/in/sankar-panneer-selvam-54820565",
-    "knowsAbout": ["GPU clusters", "NCCL", "distributed training", "AI infrastructure", "MFU optimization"],
-    "alumniOf": [
-      {"@type": "Organization", "name": "IIT Madras"},
-      {"@type": "Organization", "name": "Capgemini"},
-      {"@type": "Organization", "name": "Ericsson"},
-      {"@type": "Organization", "name": "Ford Motor Company"}
-    ]
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "NYDUX — AI Infra Intelligence",
-  "url": "https://nydux.ai",
-  "description": "GPU cluster diagnostics and AI data center consulting. Most AI teams lose $300K–$600K/year in GPU compute. NYDUX fixes this.",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://nydux.ai/diagnostic?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "NYDUX",
-    "url": "https://nydux.ai"
-  }
-}
-</script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the MTU cliff in GPU clusters?", "acceptedAnswer": {"@type": "Answer", "text": "The MTU cliff is a sudden 7x latency spike (21μs to 158μs) that occurs when NCCL messages cross the 64KB MTU boundary. This fragmentation is caused by misconfigured MTU settings and costs GPU clusters $120K-$180K annually in wasted compute."}}, {"@type": "Question", "name": "How do you fix the MTU cliff?", "acceptedAnswer": {"@type": "Answer", "text": "Set the network MTU to 9000 (jumbo frames) on all nodes and switches, and align NCCL buffer sizes to avoid the 64KB boundary. NYDUX identified and fixed this in a GCP benchmark reducing latency from 158μs to 21μs."}}, {"@type": "Question", "name": "How much does MTU misconfiguration cost?", "acceptedAnswer": {"@type": "Answer", "text": "On a 128-GPU A100 cluster running at $448/hour, MTU boundary fragmentation costs $120K-$180K annually in wasted compute time due to AllReduce communication overhead."}}]}
+<script type="application/ld+json" data-nydux-seo>
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://nydux.ai/#organization", "name": "NYDUX", "url": "https://nydux.ai/", "logo": "https://nydux.ai/nydux-logo.svg", "email": "sankar@nydux.ai", "description": "Private AI clusters for hospitals, pharmacies and law firms, and GPU cluster diagnostics and optimisation.", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}, "founder": {"@type": "Person", "name": "Sankar Panneer Selvam", "jobTitle": "Founder, NYDUX", "sameAs": ["https://www.linkedin.com/in/sankar-panneer-selvam/"]}, "sameAs": ["https://www.linkedin.com/company/nydux", "https://github.com/sankarbaseone"]}, {"@type": "WebSite", "@id": "https://nydux.ai/#website", "name": "NYDUX", "url": "https://nydux.ai/", "publisher": {"@id": "https://nydux.ai/#organization"}}, {"@type": "WebPage", "url": "https://nydux.ai/learn/gcp-benchmark-mtu-cliff/", "name": "The MTU Cliff in GPU Clusters — Benchmark | NYDUX", "description": "GCP benchmark data showing the latency jump at the MTU boundary, and what NCCL buffer misalignment costs a GPU cluster.", "isPartOf": {"@id": "https://nydux.ai/#website"}, "about": {"@id": "https://nydux.ai/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nydux.ai/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://nydux.ai/learn/"}, {"@type": "ListItem", "position": 3, "name": "Gcp Benchmark Mtu Cliff", "item": "https://nydux.ai/learn/gcp-benchmark-mtu-cliff/"}]}]}
 </script>
 </head>
 <body>
@@ -468,7 +401,7 @@
           <div class="author-name">Sankar Panneer Selvam</div>
           <div class="author-role">AI Infrastructure Intelligence | Founder, NYDUX</div>
           <div class="author-links">
-            <a href="https://www.linkedin.com/in/sankar-panneer-selvam-54820565" rel="author noopener" target="_blank">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/sankar-panneer-selvam/" rel="author noopener" target="_blank">LinkedIn</a>
             <a href="https://github.com/sankarbaseone" rel="noopener" target="_blank">GitHub</a>
             <a href="mailto:sankar@nydux.ai">sankar@nydux.ai</a>
           </div>
@@ -685,7 +618,7 @@
         <p>Most production GPU clusters do. The MTU cliff and buffer fragmentation patterns are the default state — not exceptions. A full diagnostic identifies exactly where your compute is going and what it costs.</p>
         <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
           <a href="https://nydux.ai" class="btn btn-primary" onclick="trackDiagnostic()">→ Book a Diagnostic</a>
-          <a href="https://cal.com/sankarsathish/20-min-ai-infrastructure-intro" class="btn btn-outline" target="_blank" rel="noopener" onclick="trackCalendar()">→ Free 20-min Call</a>
+          <a href="https://cal.com/sankarsathish/20-min-ai-infrastructure-intro" class="btn btn-outline" target="_blank" rel="noopener" onclick="trackCalendar()" data-cta="book-call" data-conversion="diagnostic">→ Free 20-min Call</a>
         </div>
         <p class="diag-price">GPU Cluster Diagnostic · <span>$5,000</span> · Full findings in 5 days · Identifies $300K+ of wasted GPU capacity</p>
         <div class="trust-badges">

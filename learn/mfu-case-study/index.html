@@ -7,41 +7,34 @@
 <!-- SEO: Canonical + Robots -->
 <link rel="alternate" hreflang="en" href="https://learn.nydux.ai/mfu-case-study">
 <link rel="alternate" hreflang="x-default" href="https://learn.nydux.ai/mfu-case-study">
-<link rel="canonical" href="https://learn.nydux.ai/mfu-case-study">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
 <!-- Primary Meta -->
-<meta name="description" content="Real case study: taking a 128-GPU A100 cluster from 7% to 40% MFU using 3 targeted interventions — NCCL tuning, MTU fix, topology alignment. $480K annual savings recovered.">
+<meta name="description" content="How NCCL tuning, an MTU fix and topology alignment took a 128-GPU A100 cluster from 7% to 40% MFU. Worked example with the maths shown.">
 <meta name="keywords" content="MFU optimization case study, GPU utilization improvement, A100 cluster optimization, NCCL tuning, AllReduce optimization, GPU efficiency, $480K GPU savings, NYDUX">
 <meta name="author" content="Sankar Panneer Selvam — NYDUX">
-<meta name="geo.region" content="IN-TN">
-<meta name="geo.placename" content="Chennai, Tamil Nadu, India">
 
 
 <!-- Open Graph -->
-<meta property="og:type" content="article">
-<meta property="og:title" content="7% → 40% MFU: How We Saved $480K on a 128-GPU A100 Cluster | NYDUX">
-<meta property="og:description" content="Real case study: taking a 128-GPU A100 cluster from 7% to 40% MFU using 3 targeted interventions — NCCL tuning, MTU fix, topology alignment. $480K annual savings recovered.">
-<meta property="og:url" content="https://learn.nydux.ai/mfu-case-study">
-<meta property="og:site_name" content="NYDUX — AI Infra Intelligence">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ar_SA">
-<meta property="og:locale:alternate" content="ar_AE">
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@nydux_ai">
-<meta name="twitter:creator" content="@nydux_ai">
-<meta name="twitter:title" content="7% → 40% MFU: How We Saved $480K on a 128-GPU A100 Cluster | NYDUX">
-<meta name="twitter:description" content="Real case study: taking a 128-GPU A100 cluster from 7% to 40% MFU using 3 targeted interventions — NCCL tuning, MTU fix, topology alignment. $480K annual savings recovered.">
 
 <!-- Breadcrumb Schema -->
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nydux.ai"},{"@type":"ListItem","position":2,"name":"Intelligence Hub","item":"https://learn.nydux.ai"},{"@type":"ListItem","position":3,"name":"MFU Case Study","item":"https://learn.nydux.ai/mfu-case-study"}]}
-</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>7% → 40% MFU: How We Saved $480K on a 128-GPU A100 Cluster — NYDUX Intelligence</title>
+<title>MFU Case Study: 7% to 40% on 128 A100 GPUs | NYDUX</title>
+  <link rel="canonical" href="https://nydux.ai/learn/mfu-case-study/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NYDUX">
+  <meta property="og:title" content="MFU Case Study: 7% to 40% on 128 A100 GPUs | NYDUX">
+  <meta property="og:description" content="How NCCL tuning, an MTU fix and topology alignment took a 128-GPU A100 cluster from 7% to 40% MFU. Worked example with the maths shown.">
+  <meta property="og:url" content="https://nydux.ai/learn/mfu-case-study/">
+  <meta property="og:image" content="https://nydux.ai/og-image.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MFU Case Study: 7% to 40% on 128 A100 GPUs | NYDUX">
+  <meta name="twitter:description" content="How NCCL tuning, an MTU fix and topology alignment took a 128-GPU A100 cluster from 7% to 40% MFU. Worked example with the maths shown.">
+  <meta name="twitter:image" content="https://nydux.ai/og-image.svg">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -223,72 +216,8 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;justify
     });
     setTimeout(function(){gtag('event','engaged_60s',{event_category:'engagement',event_label:'mfu_case_study'});},60000);
   </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is MFU in GPU clusters?","acceptedAnswer":{"@type":"Answer","text":"Model FLOP Utilization (MFU) measures how efficiently a GPU cluster is using its theoretical compute capacity. Most clusters run at 7–20% MFU. NYDUX optimizations typically achieve 40%+ MFU on the same hardware."}},
-{"@type":"Question","name":"How do you improve GPU cluster MFU?","acceptedAnswer":{"@type":"Answer","text":"The three primary levers are: NCCL collective communication tuning (reduces AllReduce latency from 4.2ms to 0.8ms), MTU boundary alignment (eliminates 7x latency spike at 64KB), and topology mismatch correction (ensures NCCL ring aligns with physical rack topology)."}},
-{"@type":"Question","name":"How much can GPU cluster optimization save?","acceptedAnswer":{"@type":"Answer","text":"Typically $300K–$600K annually per cluster. On a 128-GPU A100 cluster, moving from 7% to 40% MFU recovered $480K+ annually with the same hardware investment."}}
-]}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "NYDUX",
-  "alternateName": "NYDUX Pvt Ltd",
-  "legalName": "NYDUX Private Limited",
-  "description": "AI Infrastructure Intelligence company. GPU cluster diagnostics, AI data center consulting, ML systems optimization. Founded by Sankar Panneer Selvam.",
-  "url": "https://nydux.ai",
-  "logo": "https://nydux.ai/nydux-logo.svg",
-  "foundingDate": "2026",
-  "foundingLocation": "Chennai, Tamil Nadu, India",
-  "areaServed": ["IN", "SA", "AE", "QA", "US", "GB"],
-  "knowsAbout": ["GPU cluster optimization", "NCCL tuning", "AI data center consulting", "MFU optimization", "distributed training", "AI infrastructure"],
-  "sameAs": [
-    "https://www.linkedin.com/company/nydux",
-    "https://github.com/sankarbaseone",
-    "https://x.com/nydux_ai"
-  ],
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "email": "sankar@nydux.ai",
-    "contactType": "customer service",
-    "availableLanguage": ["English", "Arabic"]
-  },
-  "founder": {
-    "@type": "Person",
-    "name": "Sankar Panneer Selvam",
-    "jobTitle": "Founder & AI Infrastructure Engineer",
-    "url": "https://hire.nydux.ai",
-    "sameAs": "https://www.linkedin.com/in/sankar-panneer-selvam-54820565",
-    "knowsAbout": ["GPU clusters", "NCCL", "distributed training", "AI infrastructure", "MFU optimization"],
-    "alumniOf": [
-      {"@type": "Organization", "name": "IIT Madras"},
-      {"@type": "Organization", "name": "Capgemini"},
-      {"@type": "Organization", "name": "Ericsson"},
-      {"@type": "Organization", "name": "Ford Motor Company"}
-    ]
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "NYDUX — AI Infra Intelligence",
-  "url": "https://nydux.ai",
-  "description": "GPU cluster diagnostics and AI data center consulting. Most AI teams lose $300K–$600K/year in GPU compute. NYDUX fixes this.",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://nydux.ai/diagnostic?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "NYDUX",
-    "url": "https://nydux.ai"
-  }
-}
+<script type="application/ld+json" data-nydux-seo>
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://nydux.ai/#organization", "name": "NYDUX", "url": "https://nydux.ai/", "logo": "https://nydux.ai/nydux-logo.svg", "email": "sankar@nydux.ai", "description": "Private AI clusters for hospitals, pharmacies and law firms, and GPU cluster diagnostics and optimisation.", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}, "founder": {"@type": "Person", "name": "Sankar Panneer Selvam", "jobTitle": "Founder, NYDUX", "sameAs": ["https://www.linkedin.com/in/sankar-panneer-selvam/"]}, "sameAs": ["https://www.linkedin.com/company/nydux", "https://github.com/sankarbaseone"]}, {"@type": "WebSite", "@id": "https://nydux.ai/#website", "name": "NYDUX", "url": "https://nydux.ai/", "publisher": {"@id": "https://nydux.ai/#organization"}}, {"@type": "WebPage", "url": "https://nydux.ai/learn/mfu-case-study/", "name": "MFU Case Study: 7% to 40% on 128 A100 GPUs | NYDUX", "description": "How NCCL tuning, an MTU fix and topology alignment took a 128-GPU A100 cluster from 7% to 40% MFU. Worked example with the maths shown.", "isPartOf": {"@id": "https://nydux.ai/#website"}, "about": {"@id": "https://nydux.ai/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nydux.ai/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://nydux.ai/learn/"}, {"@type": "ListItem", "position": 3, "name": "Mfu Case Study", "item": "https://nydux.ai/learn/mfu-case-study/"}]}]}
 </script>
 </head>
 <body>
@@ -503,16 +432,16 @@ export NCCL_IB_GID_INDEX=3</pre>
           <div class="checklist-note">If yes to any of these — you are leaving significant compute on the table. The fixes take days, not months.</div>
         </div>
 
-        <p style="border-left:2px solid var(--green);padding-left:16px;margin:32px 0;color:var(--text-muted);line-height:1.9">Most AI teams have a systems problem, not a hardware problem. Every 10% of MFU you recover is six figures in annual savings on a production cluster. <a href="https://cal.com/sankarsathish/20-min-ai-infrastructure-intro" target="_blank" style="color:var(--green);border-bottom:1px solid rgba(0,255,65,0.3)">Let's look at your cluster together →</a></p>
+        <p style="border-left:2px solid var(--green);padding-left:16px;margin:32px 0;color:var(--text-muted);line-height:1.9">Most AI teams have a systems problem, not a hardware problem. Every 10% of MFU you recover is six figures in annual savings on a production cluster. <a href="https://cal.com/sankarsathish/20-min-ai-infrastructure-intro" target="_blank" style="color:var(--green);border-bottom:1px solid rgba(0,255,65,0.3)" data-cta="book-call" data-conversion="diagnostic">Let's look at your cluster together →</a></p>
 
         <!-- ARTICLE CTA -->
         <div class="article-cta" style="background:rgba(255,68,68,0.06);border:1px solid rgba(255,68,68,0.25);border-left:3px solid #ff4444;">
           <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#ff4444;margin-bottom:12px;">// If your cluster behaves like this</div>
           <h3 style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#ffffff;margin-bottom:12px;">If your cluster behaves like this, you are already losing money.</h3>
           <p>A 7% MFU cluster running at $25K/month is spending <strong style="color:#ffffff;">$23,250/month on wasted compute</strong>. That's not a hardware problem. It's three configuration changes — and most teams never find them.</p>
-          <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">⚡ Only 2 diagnostic slots available this month.</p>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">⚡ Only 2 diagnostic slots available in January.</p>
           <div class="cta-row">
-            <a href="https://nydux.ai/diagnostic" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:#00FF41;color:#030a03;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;text-decoration:none;border:2px solid #00FF41;" onclick="diagnostic_click('mfu_article_cta')">→ Check Your Cluster (20-min diagnostic call)</a>
+            <a href="https://nydux.ai/diagnostic" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:#00FF41;color:#030a03;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;text-decoration:none;border:2px solid #00FF41;" onclick="diagnostic_click('mfu_article_cta')">→ Check Your Cluster (20-min call)</a>
           </div>
           <p style="font-size:11px;color:#4a6b4a;margin-top:14px;">Fixed: <span style="color:#00FF41;">$5,000</span> · First insight in 48h · Full report in 5 days · No commitment on first call</p>
         </div>
@@ -527,8 +456,8 @@ export NCCL_IB_GID_INDEX=3</pre>
         <div class="sc-eyebrow">// GPU Cluster Diagnostic</div>
         <h3>Is your MFU below 40%?</h3>
         <p>You're already losing money. Fixed price $5,000. First bottleneck identified in 48h. Full report in 5 days. No commitment on first call.</p>
-        <p style="font-size:11px;color:#4a6b4a;margin-bottom:12px;">⚡ 2 slots left this month.</p>
-        <a href="https://nydux.ai/diagnostic" onclick="diagnostic_click('mfu_sidebar')">→ Check Your Cluster</a>
+        <p style="font-size:11px;color:#4a6b4a;margin-bottom:12px;">⚡ 2 slots left in January.</p>
+        <a href="https://nydux.ai/diagnostic" onclick="diagnostic_click('mfu_sidebar')">→ Check Your Cluster (20-min call)</a>
       </div>
 
       <div class="sidebar-stats">
@@ -578,7 +507,7 @@ export NCCL_IB_GID_INDEX=3</pre>
     <div>
       <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#00FF41;margin-bottom:16px;">Connect</div>
       <ul style="list-style:none;">
-        <li style="margin-bottom:10px;"><a href="https://www.linkedin.com/in/sankar-panneer-selvam-54820565" target="_blank" rel="noopener" style="color:#4a6b4a;text-decoration:none;font-size:13px;">LinkedIn</a></li>
+        <li style="margin-bottom:10px;"><a href="https://www.linkedin.com/in/sankar-panneer-selvam/" target="_blank" rel="noopener" style="color:#4a6b4a;text-decoration:none;font-size:13px;">LinkedIn</a></li>
         <li style="margin-bottom:10px;"><a href="https://github.com/sankarbaseone" target="_blank" rel="noopener" style="color:#4a6b4a;text-decoration:none;font-size:13px;">GitHub</a></li>
         <li style="margin-bottom:10px;"><a href="https://x.com/nydux_ai" target="_blank" rel="noopener" style="color:#4a6b4a;text-decoration:none;font-size:13px;">X / Twitter</a></li>
         <li style="margin-bottom:10px;"><a href="mailto:sankar@nydux.ai" style="color:#4a6b4a;text-decoration:none;font-size:13px;">sankar@nydux.ai</a></li>
