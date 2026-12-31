@@ -20,20 +20,20 @@
   <meta name="twitter:image" content="https://nydux.ai/og-image.png">
 <meta name="description" content="Learn to find where GPU compute is wasted, with real benchmark data. By Sankar Panneer Selvam, founder of NYDUX.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
   --g: #00FF41;
   --g2: rgba(0,255,65,0.08);
   --g3: rgba(0,255,65,0.15);
   --g4: rgba(0,255,65,0.25);
-  --bg: #030303;
-  --bg2: #080808;
-  --bg3: #0e0e0e;
-  --bg4: #141414;
+  --bg: #030a03;
+  --bg2: #080f08;
+  --bg3: #0d160d;
+  --bg4: #0d160d;
   --border: rgba(255,255,255,0.06);
   --border2: rgba(255,255,255,0.1);
-  --text: #efefef;
+  --text: #e8f5e8;
   --muted: #555;
   --muted2: #888;
   --red: #ff4444;
@@ -92,7 +92,7 @@ nav {
   border: 1px solid rgba(255,255,255,0.15);
   display: flex; align-items: center; justify-content: center;
   position: relative;
-  font-family: 'Arial Black', sans-serif;
+  font-family: 'Syne',sans-serif;
   font-size: 18px;
   font-weight: 900;
   color: #fff;
@@ -156,7 +156,7 @@ nav {
 }
 
 .hero h1 {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Syne',sans-serif;
   font-size: clamp(40px, 6vw, 72px);
   line-height: 1.05;
   color: var(--text);
@@ -184,7 +184,7 @@ nav {
 }
 
 .hero-stat-val {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Syne',sans-serif;
   font-size: 32px;
   color: var(--g);
   line-height: 1;
@@ -297,7 +297,7 @@ section {
   writing-mode: horizontal-tb;
 }
 
-.week-num span { color: var(--g); font-size: 16px; font-family: 'DM Serif Display', serif; display: block; }
+.week-num span { color: var(--g); font-size: 16px; font-family: 'Syne',sans-serif; display: block; }
 
 .week-content {
   padding: 16px 20px;
@@ -341,7 +341,7 @@ section {
 }
 
 .result-num {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Syne',sans-serif;
   font-size: 40px;
   color: var(--g);
   line-height: 1;
@@ -391,7 +391,7 @@ section {
 .cohort-badge.validated { border-color: var(--g); color: var(--g); }
 
 .cohort-name {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Syne',sans-serif;
   font-size: 26px;
   color: var(--text);
   margin-bottom: 6px;
@@ -404,7 +404,7 @@ section {
 }
 
 .cohort-price {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Syne',sans-serif;
   font-size: 48px;
   color: var(--g);
   line-height: 1;
@@ -492,7 +492,7 @@ section {
 }
 
 .format-val {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Syne',sans-serif;
   font-size: 28px;
   color: var(--g);
   margin-bottom: 6px;
@@ -548,14 +548,14 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Syne',sans-serif;
   font-size: 32px;
   color: var(--g);
   flex-shrink: 0;
 }
 
 .instructor-name {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Syne',sans-serif;
   font-size: 24px;
   color: var(--text);
   margin-bottom: 4px;
@@ -620,7 +620,7 @@ section {
 }
 
 .final-cta h2 {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Syne',sans-serif;
   font-size: clamp(28px, 4vw, 48px);
   color: var(--text);
   margin-bottom: 16px;
@@ -724,7 +724,7 @@ footer a { color: var(--g); text-decoration: none; }
 <script type="application/ld+json" data-nydux-seo>
 {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://nydux.ai/#organization", "name": "NYDUX", "url": "https://nydux.ai/", "logo": "https://nydux.ai/nydux-logo.svg", "email": "sankar@nydux.ai", "description": "Private AI clusters for hospitals, pharmacies and law firms, and GPU cluster diagnostics and optimisation.", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}, "founder": {"@type": "Person", "name": "Sankar Panneer Selvam", "jobTitle": "Founder, NYDUX", "sameAs": ["https://www.linkedin.com/in/sankar-panneer-selvam/"]}, "sameAs": ["https://www.linkedin.com/company/nydux", "https://github.com/sankarbaseone"]}, {"@type": "WebSite", "@id": "https://nydux.ai/#website", "name": "NYDUX", "url": "https://nydux.ai/", "publisher": {"@id": "https://nydux.ai/#organization"}}, {"@type": "WebPage", "url": "https://nydux.ai/cohort/", "name": "ML Systems Cohort | NYDUX", "description": "Learn to find where GPU compute is wasted, with real benchmark data. By Sankar Panneer Selvam, founder of NYDUX.", "isPartOf": {"@id": "https://nydux.ai/#website"}, "about": {"@id": "https://nydux.ai/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nydux.ai/"}, {"@type": "ListItem", "position": 2, "name": "Cohort", "item": "https://nydux.ai/cohort/"}]}]}
 </script>
-</head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZE4NN9FZ5M"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZE4NN9FZ5M');</script></head>
 <body>
 
 <!-- NAV -->
