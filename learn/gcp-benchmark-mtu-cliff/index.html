@@ -5,8 +5,8 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjgiIGZpbGw9IiMwMDAwMDAiLz4KICA8dGV4dCB4PSI4IiB5PSI4MiIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iODIiIGZpbGw9IiNmZmZmZmYiPk48L3RleHQ+CiAgPGNpcmNsZSBjeD0iODIiIGN5PSI4OCIgcj0iMTMiIGZpbGw9IiMwMEZGNDEiLz4KPC9zdmc+">
     <meta charset="UTF-8">
 <!-- SEO: Canonical + Robots -->
-<link rel="alternate" hreflang="en" href="https://learn.nydux.ai/gcp-benchmark-mtu-cliff">
-<link rel="alternate" hreflang="x-default" href="https://learn.nydux.ai/gcp-benchmark-mtu-cliff">
+<link rel="alternate" hreflang="en" href="https://nydux.ai/learn/gcp-benchmark-mtu-cliff/">
+<link rel="alternate" hreflang="x-default" href="https://nydux.ai/learn/gcp-benchmark-mtu-cliff/">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
 <!-- Primary Meta -->
@@ -70,7 +70,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- ═══════════════════════════════════
        GA4 — TRACKING + CONVERSION EVENTS
@@ -82,7 +82,7 @@
     gtag('js', new Date());
     gtag('config', 'G-ZE4NN9FZ5M', {
       page_title: 'GCP Benchmark: MTU Cliff',
-      page_location: 'https://learn.nydux.ai/gcp-benchmark-mtu-cliff'
+      page_location: 'https://nydux.ai/learn/gcp-benchmark-mtu-cliff/'
     });
     function trackGitHub() { gtag('event','github_click',{event_category:'engagement',event_label:'benchmark_repo',value:1}); }
     function trackDiagnostic() { gtag('event','conversion',{send_to:'G-ZE4NN9FZ5M',event_category:'lead',event_label:'diagnostic_cta',value:5000}); }
@@ -100,14 +100,14 @@
 
   <style>
     :root {
-      --green:#00FF41; --green-dim:#00cc34; --green-faint:rgba(0,255,65,0.08);
+      --green:#00FF41; --green-dim:#00CC33; --green-faint:rgba(0,255,65,0.08);
       --green-border:rgba(0,255,65,0.2); --bg:#030a03; --bg-card:#080f08;
       --bg-elevated:#0d160d; --text:#e8f5e8; --text-dim:#7a9e7a;
-      --text-muted:#4a6b4a; --red:#ff4444; --amber:#ffaa00; --blue:#4af0ff; --white:#ffffff;
+      --text-muted:#4a6b4a; --red:#ff4444; --amber:#ffaa00; --blue:#00FF41; --white:#ffffff;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     html{scroll-behavior:smooth;}
-    body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.75;overflow-x:hidden;}
+    body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font-size:15px;line-height:1.75;overflow-x:hidden;}
     body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:9999;}
     body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(rgba(0,255,65,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,65,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
 
@@ -165,14 +165,14 @@
     /* Share bar */
     .share-bar{display:flex;align-items:center;gap:10px;padding:12px 20px;background:var(--bg-card);border:1px solid var(--green-border);margin-bottom:48px;flex-wrap:wrap;}
     .share-label{font-size:11px;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-right:4px;}
-    .share-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;font-family:'JetBrains Mono',monospace;font-size:11px;text-decoration:none;border:1px solid var(--green-border);color:var(--text-dim);cursor:pointer;transition:all 0.2s;background:transparent;letter-spacing:0.05em;}
+    .share-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;font-family:'DM Mono',monospace;font-size:11px;text-decoration:none;border:1px solid var(--green-border);color:var(--text-dim);cursor:pointer;transition:all 0.2s;background:transparent;letter-spacing:0.05em;}
     .share-btn:hover{border-color:var(--green);color:var(--green);background:var(--green-faint);}
     .share-btn.li{border-color:rgba(10,102,194,0.4);color:#5aa3e8;}
     .share-btn.li:hover{border-color:#0a66c2;color:#0a66c2;background:rgba(10,102,194,0.08);}
 
     /* Prose */
     .prose h2{font-family:'Syne',sans-serif;font-weight:700;font-size:22px;color:var(--white);margin:52px 0 16px;letter-spacing:-0.01em;display:flex;align-items:center;gap:10px;scroll-margin-top:80px;}
-    .prose h2::before{content:'//';color:var(--green);font-family:'JetBrains Mono',monospace;font-size:16px;}
+    .prose h2::before{content:'//';color:var(--green);font-family:'DM Mono',monospace;font-size:16px;}
     .prose h3{font-family:'Syne',sans-serif;font-weight:600;font-size:17px;color:var(--green);margin:32px 0 12px;scroll-margin-top:80px;}
     .prose p{color:var(--text-dim);margin-bottom:18px;font-size:15px;}
     .prose strong{color:var(--text);font-weight:500;}
@@ -206,7 +206,7 @@
     tbody tr:hover{background:var(--green-faint);}
     tbody tr.hl{background:rgba(255,68,68,0.06);}
     tbody tr.hl:hover{background:rgba(255,68,68,0.1);}
-    tbody td{padding:10px 16px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;}
+    tbody td{padding:10px 16px;color:var(--text-dim);font-family:'DM Mono',monospace;}
     td.vg{color:var(--green);font-weight:500;}
     td.vr{color:var(--red);font-weight:500;}
     td.va{color:var(--amber);}
@@ -269,7 +269,7 @@
     .github-cta h3{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--white);margin-bottom:6px;}
     .github-cta p{font-size:13px;color:var(--text-muted);margin:0;}
 
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.05em;cursor:pointer;transition:all 0.2s;text-decoration:none;white-space:nowrap;border:none;}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.05em;cursor:pointer;transition:all 0.2s;text-decoration:none;white-space:nowrap;border:none;}
     .btn-primary{background:var(--green);color:var(--bg);border:1px solid var(--green);}
     .btn-primary:hover{background:transparent;color:var(--green);}
     .btn-outline{background:transparent;color:var(--green);border:1px solid var(--green-border);}
@@ -292,7 +292,7 @@
     .newsletter-box h3{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--white);margin-bottom:8px;}
     .newsletter-box p{font-size:13px;color:var(--text-muted);margin-bottom:16px;}
     .newsletter-form{display:flex;gap:8px;flex-wrap:wrap;}
-    .newsletter-input{flex:1;min-width:200px;padding:10px 16px;background:var(--bg);border:1px solid var(--green-border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;outline:none;transition:border-color 0.2s;}
+    .newsletter-input{flex:1;min-width:200px;padding:10px 16px;background:var(--bg);border:1px solid var(--green-border);color:var(--text);font-family:'DM Mono',monospace;font-size:13px;outline:none;transition:border-color 0.2s;}
     .newsletter-input:focus{border-color:var(--green);}
     .newsletter-input::placeholder{color:var(--text-muted);}
 
@@ -334,8 +334,8 @@
   <a href="https://nydux.ai" style="display:flex;align-items:center;text-decoration:none;"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDQwMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCbGFjayBzcXVhcmUgLS0+CiAgPHJlY3QgeD0iMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iOCIgZmlsbD0iIzAwMDAwMCIvPgogIDwhLS0gV2hpdGUgTiAtLT4KICA8dGV4dCB4PSI4IiB5PSI5MCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI4MiIgZmlsbD0iI2ZmZmZmZiI+TjwvdGV4dD4KICA8IS0tIEdyZWVuIGRvdCAtLT4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9Ijk2IiByPSIxNCIgZmlsbD0iIzAwRkY0MSIvPgogIDwhLS0gTllEVVggdGV4dCAtLT4KICA8dGV4dCB4PSIxMTgiIHk9IjYyIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQ4IiBmaWxsPSIjZmZmZmZmIiBsZXR0ZXItc3BhY2luZz0iMyI+TllEVVg8L3RleHQ+CiAgPCEtLSBUYWdsaW5lIC0tPgogIDx0ZXh0IHg9IjEyMCIgeT0iODgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjQwMCIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC42IiBsZXR0ZXItc3BhY2luZz0iNSI+QUkgSU5GUkEgSU5URUxMSUdFTkNFPC90ZXh0Pgo8L3N2Zz4=" height="48" alt="NYDUX — AI Infra Intelligence"></a>
   <ul class="nav-links">
     <li><a href="https://nydux.ai">Home</a></li>
-    <li><a href="https://learn.nydux.ai">Intelligence Hub</a></li>
-    <li><a href="https://hire.nydux.ai">Hire</a></li>
+    <li><a href="https://nydux.ai/learn/">Intelligence Hub</a></li>
+    <li><a href="https://nydux.ai/hire/">Hire</a></li>
         <li><a href="https://nydux.ai/gulf">Gulf</a></li>
         <li><a href="https://nydux.ai/dc-readiness">DC Readiness</a></li>
         <li><a href="https://nydux.ai/diagnostic">Diagnostic</a></li>
@@ -349,7 +349,7 @@
       <a href="https://nydux.ai"><span>NYDUX</span></a><meta content="1">
     </li>
     <li>
-      <a href="https://learn.nydux.ai"><span>Intelligence Hub</span></a><meta content="2">
+      <a href="https://nydux.ai/learn/"><span>Intelligence Hub</span></a><meta content="2">
     </li>
     <li>
       <span>GCP Benchmark: MTU Cliff</span><meta content="3">
@@ -410,10 +410,10 @@
 
       <div class="share-bar" aria-label="Share options">
         <span class="share-label">Share</span>
-        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://learn.nydux.ai/gcp-benchmark-mtu-cliff" class="share-btn li" target="_blank" rel="noopener" onclick="gtag('event','share',{method:'linkedin'})">↗ LinkedIn</a>
-        <a href="https://twitter.com/intent/tweet?url=https://learn.nydux.ai/gcp-benchmark-mtu-cliff&text=Real+GCP+benchmark+data:+21μs+→+158μs+at+the+MTU+boundary.+This+is+why+your+AllReduce+is+slow+—+not+your+hardware.+by+%40nydux_ai+%23NCCL+%23GPUComputing+%23DistributedTraining" class="share-btn" target="_blank" rel="noopener" onclick="gtag('event','share',{method:'twitter'})">↗ X / Twitter</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://nydux.ai/learn/gcp-benchmark-mtu-cliff/" class="share-btn li" target="_blank" rel="noopener" onclick="gtag('event','share',{method:'linkedin'})">↗ LinkedIn</a>
+        <a href="https://twitter.com/intent/tweet?url=https://nydux.ai/learn/gcp-benchmark-mtu-cliff/&text=Real+GCP+benchmark+data:+21μs+→+158μs+at+the+MTU+boundary.+This+is+why+your+AllReduce+is+slow+—+not+your+hardware.+by+%40nydux_ai+%23NCCL+%23GPUComputing+%23DistributedTraining" class="share-btn" target="_blank" rel="noopener" onclick="gtag('event','share',{method:'twitter'})">↗ X / Twitter</a>
         <a href="https://github.com/sankarbaseone/nydux-gpu-benchmarks" class="share-btn" target="_blank" rel="noopener" onclick="trackGitHub()">↗ GitHub Repo</a>
-        <button class="share-btn" onclick="navigator.clipboard.writeText('https://learn.nydux.ai/gcp-benchmark-mtu-cliff').then(()=>{this.textContent='✓ Copied';setTimeout(()=>this.textContent='⊞ Copy URL',2000)});gtag('event','share',{method:'copy_link'})">⊞ Copy URL</button>
+        <button class="share-btn" onclick="navigator.clipboard.writeText('https://nydux.ai/learn/gcp-benchmark-mtu-cliff/').then(()=>{this.textContent='✓ Copied';setTimeout(()=>this.textContent='⊞ Copy URL',2000)});gtag('event','share',{method:'copy_link'})">⊞ Copy URL</button>
       </div>
     </header>
 
@@ -589,12 +589,12 @@
       <div class="related-section">
         <div class="related-title">Related Articles</div>
         <div class="related-grid">
-          <a href="https://learn.nydux.ai/mfu-case-study" class="related-card" onclick="gtag('event','internal_link',{event_label:'mfu_case_study'})">
+          <a href="https://nydux.ai/learn/mfu-case-study/" class="related-card" onclick="gtag('event','internal_link',{event_label:'mfu_case_study'})">
             <div class="related-card-tag">Case Study</div>
             <div class="related-card-title">7% → 40% MFU: Full Diagnosis Walkthrough</div>
             <div class="related-card-desc">How three NCCL changes recovered $480K of annual GPU compute on a 128-GPU A100 cluster.</div>
           </a>
-          <a href="https://learn.nydux.ai/allreduce" class="related-card" onclick="gtag('event','internal_link',{event_label:'allreduce_article'})">
+          <a href="https://nydux.ai/learn/allreduce/" class="related-card" onclick="gtag('event','internal_link',{event_label:'allreduce_article'})">
             <div class="related-card-tag">Deep Dive</div>
             <div class="related-card-title">AllReduce Latency: 4.2ms → 0.8ms</div>
             <div class="related-card-desc">Ring algorithm on fat-tree topology, buffer misalignment, and SHARP — the three levers that moved the needle.</div>
@@ -637,8 +637,8 @@
   <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDQwMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCbGFjayBzcXVhcmUgLS0+CiAgPHJlY3QgeD0iMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iOCIgZmlsbD0iIzAwMDAwMCIvPgogIDwhLS0gV2hpdGUgTiAtLT4KICA8dGV4dCB4PSI4IiB5PSI5MCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI4MiIgZmlsbD0iI2ZmZmZmZiI+TjwvdGV4dD4KICA8IS0tIEdyZWVuIGRvdCAtLT4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9Ijk2IiByPSIxNCIgZmlsbD0iIzAwRkY0MSIvPgogIDwhLS0gTllEVVggdGV4dCAtLT4KICA8dGV4dCB4PSIxMTgiIHk9IjYyIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQ4IiBmaWxsPSIjZmZmZmZmIiBsZXR0ZXItc3BhY2luZz0iMyI+TllEVVg8L3RleHQ+CiAgPCEtLSBUYWdsaW5lIC0tPgogIDx0ZXh0IHg9IjEyMCIgeT0iODgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjQwMCIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC42IiBsZXR0ZXItc3BhY2luZz0iNSI+QUkgSU5GUkEgSU5URUxMSUdFTkNFPC90ZXh0Pgo8L3N2Zz4=" height="36" alt="NYDUX — AI Infra Intelligence">
   <ul class="footer-links">
     <li><a href="https://nydux.ai">nydux.ai</a></li>
-    <li><a href="https://learn.nydux.ai">Intelligence Hub</a></li>
-    <li><a href="https://hire.nydux.ai">Hire</a></li>
+    <li><a href="https://nydux.ai/learn/">Intelligence Hub</a></li>
+    <li><a href="https://nydux.ai/hire/">Hire</a></li>
         <li><a href="https://nydux.ai/gulf">Gulf</a></li>
         <li><a href="https://nydux.ai/dc-readiness">DC Readiness</a></li>
         <li><a href="https://nydux.ai/diagnostic">Diagnostic</a></li>
