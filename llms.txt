@@ -9,6 +9,7 @@
 - [Gulf](https://nydux.ai/gulf/): Private AI infrastructure for Gulf organisations.
 
 ## Evidence
+- [GPU Cluster Diagnostic & MFU Audit](https://nydux.ai/learn/mfu-audit/): MFU formula, audit steps, NCCL/MTU/topology checks, $5,000 fixed 5-day diagnostic, no production access required.
 - [MFU Case Study](https://nydux.ai/learn/mfu-case-study/): 128-GPU A100 cluster taken from 7% to 40% MFU. Worked example: at $25K/month compute spend, recoverable value is $159K/year.
 - [Intelligence Hub](https://nydux.ai/learn/): Technical articles on MFU, NCCL, AllReduce and MTU effects.
 
