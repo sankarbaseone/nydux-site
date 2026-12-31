@@ -190,9 +190,38 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;justify
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZE4NN9FZ5M"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZE4NN9FZ5M');function diagnostic_click(loc){gtag('event','diagnostic_click',{event_category:'conversion',event_label:loc,value:5000});}</script>
 <script type="application/ld+json" data-nydux-seo>{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://nydux.ai/#organization", "name": "NYDUX", "url": "https://nydux.ai/", "logo": "https://nydux.ai/nydux-logo.svg", "email": "sankar@nydux.ai", "description": "Private AI clusters for hospitals, pharmacies and law firms, and GPU cluster diagnostics and optimisation.", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}, "founder": {"@type": "Person", "name": "Sankar Panneer Selvam", "jobTitle": "Founder, NYDUX", "sameAs": ["https://www.linkedin.com/in/sankar-panneer-selvam/"]}, "sameAs": ["https://www.linkedin.com/company/nydux", "https://github.com/sankarbaseone"]}, {"@type": "WebSite", "@id": "https://nydux.ai/#website", "name": "NYDUX", "url": "https://nydux.ai/", "publisher": {"@id": "https://nydux.ai/#organization"}}, {"@type": "WebPage", "url": "https://nydux.ai/learn/mfu-audit/", "name": "GPU Cluster Diagnostic & MFU Audit | NYDUX", "description": "GPU cluster diagnostic and MFU audit: measure Model FLOPs Utilization, find NCCL, MTU and topology waste, and rank fixes by dollar value. $5,000 fixed, 5 days, no production access required.", "isPartOf": {"@id": "https://nydux.ai/#website"}, "about": {"@id": "https://nydux.ai/#organization"}}, {"@type": "Service", "name": "GPU Cluster Diagnostic and MFU Audit", "provider": {"@id": "https://nydux.ai/#organization"}, "description": "GPU cluster diagnostic and MFU audit: measure Model FLOPs Utilization, find NCCL, MTU and topology waste, and rank fixes by dollar value. $5,000 fixed, 5 days, no production access required.", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "url": "https://nydux.ai/diagnostic/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nydux.ai/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://nydux.ai/learn/"}, {"@type": "ListItem", "position": 3, "name": "GPU Cluster Diagnostic & MFU Audit", "item": "https://nydux.ai/learn/mfu-audit/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an MFU audit?", "acceptedAnswer": {"@type": "Answer", "text": "An MFU audit measures Model FLOPs Utilization \u2014 achieved FLOPs divided by theoretical peak FLOPs \u2014 then breaks step time into compute, communication and idle time to find where a GPU cluster wastes compute."}}, {"@type": "Question", "name": "How do you calculate MFU?", "acceptedAnswer": {"@type": "Answer", "text": "MFU = (observed tokens per second x FLOPs per token) / (number of GPUs x peak GPU FLOPs per second). For a dense transformer, FLOPs per token is roughly 6 x non-embedding parameters, plus attention overhead for long sequences. Use dense FP16/BF16 peak, not sparsity marketing numbers."}}, {"@type": "Question", "name": "What MFU should a GPU cluster achieve?", "acceptedAnswer": {"@type": "Answer", "text": "Untuned clusters often run at 15-35% MFU. Well-tuned distributed training can reach 40% or more depending on model, sequence length, parallelism and interconnect. The audit compares your baseline with a realistic ceiling for your workload, not a generic maximum."}}, {"@type": "Question", "name": "What does the NYDUX GPU cluster diagnostic include?", "acceptedAnswer": {"@type": "Answer", "text": "MFU baseline, step-time breakdown, NCCL configuration audit, MTU and topology checks, scaling-efficiency diagnosis, and a ranked root-cause report with the dollar value of each fix, delivered in 5 days for a $5,000 fixed price."}}, {"@type": "Question", "name": "Do you need production access for an MFU audit?", "acceptedAnswer": {"@type": "Answer", "text": "No. The diagnostic works from profiling data, training logs and configuration you share. No production access is required."}}, {"@type": "Question", "name": "How long does a GPU cluster diagnostic take?", "acceptedAnswer": {"@type": "Answer", "text": "First bottleneck insight within 48 hours and the full report within 5 days of receiving the data."}}]}]}</script>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"></head>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"><style id="nydux-unified">
+/* Unified Gulf typography + menu (2026-12-31) */
+body,div,span,p,li,td,th,button,input,textarea,select,label,a,h3,h4,h5,h6{font-family:'Outfit',sans-serif!important}
+body{font-weight:400;line-height:1.6}
+h1,h2,.hero-title,.section-title{font-family:'Syne',sans-serif!important;font-weight:700!important;line-height:1.12!important;letter-spacing:0!important}
+[class*="num"],[class*="price"],[class*="amount"],[class*="stat-"],[class*="-stat"],.proof-num,.market-invest,.offer-price{font-family:'DM Mono',monospace!important}
+.nydux-nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(3,10,3,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,255,65,0.2);box-sizing:border-box}
+.nydux-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+.nydux-logo img{height:36px;width:auto;display:block}
+.nydux-links{display:flex;align-items:center;gap:20px;list-style:none;margin:0;padding:0}
+.nydux-links a{color:#7a9e7a;text-decoration:none;font-size:12px;letter-spacing:0.06em;white-space:nowrap;transition:color .2s}
+.nydux-links a:hover{color:#ffffff}
+.nydux-cta{background:#00FF41;color:#000000!important;font-size:12px;font-weight:600;padding:8px 18px;border-radius:6px;text-decoration:none;letter-spacing:0.04em;white-space:nowrap;flex-shrink:0}
+.nydux-cta:hover{opacity:.88}
+@media(max-width:980px){.nydux-links{display:none}.nydux-nav{padding:0 20px}}
+</style>
+</head>
 <body>
-<nav><a href="https://nydux.ai/" class="nav-logo">NYDUX</a><div class="nav-links"><a href="https://nydux.ai/">Home</a><a href="https://nydux.ai/learn/">Intelligence Hub</a><a href="https://nydux.ai/ai-factory/">Private AI</a><a href="https://nydux.ai/diagnostic/" class="nav-cta" onclick="diagnostic_click('nav_mfu_audit')">Diagnostic</a></div></nav>
+<nav class="nydux-nav" aria-label="Main navigation">
+<a class="nydux-logo" href="https://nydux.ai/"><img src="/nydux-logo.svg" alt="NYDUX"></a>
+<ul class="nydux-links">
+<li><a href="https://nydux.ai/">Home</a></li>
+<li><a href="https://nydux.ai/learn/">Intelligence Hub</a></li>
+<li><a href="https://nydux.ai/ai-factory/">Private AI</a></li>
+<li><a href="https://nydux.ai/diagnostic/">Diagnostic</a></li>
+<li><a href="https://nydux.ai/gulf">Gulf</a></li>
+<li><a href="https://nydux.ai/dc-readiness/">DC Readiness</a></li>
+<li><a href="https://nydux.ai/cohort">Cohort</a></li>
+<li><a href="https://nydux.ai/hire/">Hire</a></li>
+</ul>
+<a class="nydux-cta" href="https://cal.com/sankarsathish/20-min-ai-infrastructure-intro" target="_blank" rel="noopener" data-cta="book-call" data-conversion="diagnostic">Book Call</a>
+</nav>
 <div class="page-wrap"><div class="article-layout"><article>
 <div class="article-header"><div class="article-cluster">GPU Cluster Diagnostic <span>·</span> MFU Audit <span>·</span> 8 min read</div>
 <h1 class="article-title">GPU Cluster Diagnostic &amp; <em>MFU Audit</em></h1>
