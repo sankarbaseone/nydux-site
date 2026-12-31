@@ -40,12 +40,12 @@
   setTimeout(function(){gtag('event','engaged_60s',{event_category:'engagement'});},60000);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --green:#00FF41;--green-dim:rgba(0,255,65,0.1);--green-border:rgba(0,255,65,0.2);
-  --dark:#09090B;--dark2:#111113;--dark3:#18181B;
-  --text:#FAFAF9;--text-muted:#A1A1AA;--text-dim:#71717A;
+  --dark:#030a03;--dark2:#080f08;--dark3:#0d160d;
+  --text:#e8f5e8;--text-muted:#7a9e7a;--text-dim:#4a6b4a;
   --amber:#F59E0B;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -61,7 +61,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;height:60px;d
   list-style: none;
 }
 .nav-links a {
-  color: #A1A1AA;
+  color: #7a9e7a;
   text-decoration: none;
   font-size: 12px;
   letter-spacing: 0.06em;
@@ -76,7 +76,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;height:60px;d
 .hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.4);}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
-.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(36px,5vw,64px);font-weight:400;line-height:1.08;color:var(--text);margin-bottom:12px;animation:fadeUp 0.6s 0.1s ease both;}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(36px,5vw,64px);font-weight:400;line-height:1.08;color:var(--text);margin-bottom:12px;animation:fadeUp 0.6s 0.1s ease both;}
 .hero h1 em{font-style:italic;color:var(--green);}
 .hero-sub{font-size:16px;color:var(--text-muted);max-width:600px;line-height:1.7;margin-bottom:40px;animation:fadeUp 0.6s 0.2s ease both;}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp 0.6s 0.25s ease both;}
@@ -92,7 +92,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;height:60px;d
 .proof-label{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.07em;}
 .section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:80px 40px;}
 .section-eyebrow{font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);margin-bottom:14px;}
-.section-title{font-family:'DM Serif Display',serif;font-size:clamp(26px,3.5vw,42px);font-weight:400;line-height:1.15;color:var(--text);margin-bottom:16px;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(26px,3.5vw,42px);font-weight:400;line-height:1.15;color:var(--text);margin-bottom:16px;}
 .section-sub{font-size:15px;color:var(--text-muted);max-width:580px;line-height:1.7;margin-bottom:48px;}
 .deliverables-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:48px;}
 .del-card{background:var(--dark3);border:0.5px solid rgba(255,255,255,0.08);border-radius:12px;padding:28px 24px;transition:border-color .2s;}
@@ -120,7 +120,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;height:60px;d
 .compare-card.good .compare-item::before{content:'✓';color:var(--green);}
 .cta-section{position:relative;z-index:1;background:var(--dark2);padding:80px 40px;}
 .cta-inner{max-width:680px;margin:0 auto;text-align:center;}
-.cta-inner h2{font-family:'DM Serif Display',serif;font-size:clamp(28px,4vw,48px);font-weight:400;line-height:1.1;margin-bottom:16px;}
+.cta-inner h2{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:400;line-height:1.1;margin-bottom:16px;}
 .cta-inner h2 em{font-style:italic;color:var(--green);}
 .cta-sub{font-size:15px;color:var(--text-muted);margin-bottom:16px;line-height:1.7;}
 .cta-arabic{font-size:16px;color:var(--text-dim);direction:rtl;margin-bottom:36px;}
@@ -296,11 +296,11 @@ footer{position:relative;z-index:1;background:var(--dark);border-top:0.5px solid
   <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDQwMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCbGFjayBzcXVhcmUgLS0+CiAgPHJlY3QgeD0iMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iOCIgZmlsbD0iIzAwMDAwMCIvPgogIDwhLS0gV2hpdGUgTiAtLT4KICA8dGV4dCB4PSI4IiB5PSI5MCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI4MiIgZmlsbD0iI2ZmZmZmZiI+TjwvdGV4dD4KICA8IS0tIEdyZWVuIGRvdCAtLT4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9Ijk2IiByPSIxNCIgZmlsbD0iIzAwRkY0MSIvPgogIDwhLS0gTllEVVggdGV4dCAtLT4KICA8dGV4dCB4PSIxMTgiIHk9IjYyIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQ4IiBmaWxsPSIjZmZmZmZmIiBsZXR0ZXItc3BhY2luZz0iMyI+TllEVVg8L3RleHQ+CiAgPCEtLSBUYWdsaW5lIC0tPgogIDx0ZXh0IHg9IjEyMCIgeT0iODgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjQwMCIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC42IiBsZXR0ZXItc3BhY2luZz0iNSI+QUkgSU5GUkEgSU5URUxMSUdFTkNFPC90ZXh0Pgo8L3N2Zz4=" height="36" alt="NYDUX">
   <div class="footer-links">
     <a href="https://nydux.ai">Home</a>
-    <a href="https://learn.nydux.ai">Intelligence Hub</a>
+    <a href="https://nydux.ai/learn/">Intelligence Hub</a>
     <a href="https://nydux.ai/gulf">Gulf</a>
     <a href="https://nydux.ai/dc-readiness">DC Readiness</a>
     <a href="https://nydux.ai/diagnostic">Diagnostic</a>
-    <a href="https://hire.nydux.ai">Hire</a>
+    <a href="https://nydux.ai/hire/">Hire</a>
     <a href="https://github.com/sankarbaseone/nydux-gpu-benchmarks" target="_blank" rel="noopener">GitHub</a>
     <a href="mailto:sankar@nydux.ai">sankar@nydux.ai</a>
   </div>
